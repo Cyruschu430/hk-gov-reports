@@ -35,10 +35,12 @@ One row per candidate dataset for the reports programme. "DB" means a table alre
 - Zero rows for C&SD, FSD, Housing Dept, LCSD: those packages' resources are not plain English CSV (XML/HTML/XLS/ZIP), so they need a different loader.
 - EDB: 2 packages failed on TLS certificate verification.
 
-## Full data.gov.hk scan (2027-01)
+## Full data.gov.hk scan (2027-01, v2)
 
-`scripts/harvest_manifest.py` scanned **3,905** packages: **2,604** offer an English CSV resource (C&SD 940, SWD 89, EMSD 79, ImmD 78, DH 70, EDB 69, CEPU 56, WSD 51, HKO 41, TD 40, ITC 39, OFCA 38, BD 36, CSD 36, CSTB 34, IPD 34, REO 34, ICAC 30, DPO 26, AFCD 25, LCSD 24, GLD 23, HAD 22, IRD 22, ...). `data/manifest.json` holds every package id, title, formats and CSV URLs.
+`scripts/harvest_manifest.py` scanned **3,905** packages: **2,604** offer an English CSV resource. `data/manifest.json` holds every package id, title, formats and CSV URLs.
 
-`scripts/harvest_all.py` then loaded **2,327** of them: **2,302 tables, ~2.09 M rows**, `data/hk_gov_open_data.sqlite` (256 MB, published as a compressed release asset `hk_gov_open_data.sqlite.gz`, 66 MB — too large for git). Failures: 263 HTTP 403 (non-`hk-` packages), 8 TLS certificate errors, 1 too-big (>20 MB), 2 with > SQLite's column limit, 1 404, 1 422, 1 timeout.
+`scripts/harvest_all.py` (v2) loaded **1,609 tables, ~1.83 M rows** into `data/hk_gov_open_data.sqlite` (253 MB, published gzip asset `hk_gov_open_data_v2.sqlite.gz` on release `harv-2027-01-v2`). Table names are `d_<dept>_<slug>_<hash4>`.
 
-Remaining gaps: the ~277 failures above; resources that are XLS/XLSX/JSON/XML/ZIP rather than CSV (e.g. FSD, Housing, some TD); and the survey/report PDFs (Audit Commission, Ombudsman, LegCo briefs) which are not tabular at all.
+v2 fixes: ZIP bodies unpacked (first/largest .csv inside), gzip bodies inflated, UTF-16 BOM files decoded, Big5 vs latin-1 chosen by CJK count, header row detected (titles/blank lines skipped), column width taken from every row, table names hashed so packages cannot overwrite each other. Result: 0 garbled tables (was 289), 49 tables with `c0..` columns (was 1,021), 0 name collisions (was 14).
+
+Still not loaded: 711 responses were HTML (694 of them C&SD `web_table.html?id=…&download_csv=1` — JS-driven pages, need a browser), 263 HTTP 403 (non-`hk-` domains), 8 TLS failures, 6 zip-without-CSV, 5 empty, 2 >20 MB, 2 over SQLite's column limit, 1 404, 1 422, 1 timeout. XLS/XLSX/JSON/XML resources are not harvested at all.
