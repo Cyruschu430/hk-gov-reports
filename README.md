@@ -92,3 +92,7 @@ Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`,
 ## Second-pass harvest (v3)
 
 `python3 scripts/harvest_other.py` adds 624 tables from JSON / XML / XLSX / XLS resources (packages that have no CSV): 2,258 tables and ~2.38 M rows in `data/hk_gov_open_data.sqlite` (412 MB; gzip asset `hk_gov_open_data_v3.sqlite.gz` on release `harv-2027-01-v3`, 81 MB). `harvest_other_log` records every attempt. Needs `openpyxl` and `xlrd` for spreadsheets.
+
+## Tidy layer (started)
+
+`data/hk_gov_tidy.sqlite` — the curated, join-ready layer. Currently only `dim_district` (18 districts: id D01–D18, name_en / name_tc / name_sc, region HK/KLN/NT). Tidy long tables (`year, district, metric, value, unit, source`) go here once built, one per topic, always keyed on `dim_district.id`.
