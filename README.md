@@ -81,3 +81,9 @@ Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`,
 ## Raw harvest across departments
 
 `python3 scripts/harvest_csv.py` adds ~55 raw tables (`d_<dept>_<slug>`) from 15 departments' data.gov.hk CSV packages (AFCD, BD, DH, EDB, EMSD, ICAC, ImmD, IPD, ITC, LCSD, REO, SWD, TD, UGC, WSD). Columns are TEXT, the header becomes the column names, and `harvest_log` keeps every source URL with its row count and status. C&SD, FSD, Housing and LCSD are not loaded yet because their resources are XML/XLS/ZIP rather than CSV.
+
+## Full open-data harvest (2027-01)
+
+- `python3 scripts/harvest_manifest.py` → `data/manifest.json`: 3,905 data.gov.hk packages scanned, 2,604 with an English CSV.
+- `python3 scripts/harvest_all.py` → `data/hk_gov_open_data.sqlite` (256 MB, ~2.09 M rows, 2,302 tables `d_<dept>_<slug>`). Too big for git: download the gzip asset `hk_gov_open_data.sqlite.gz` from the `harv-2027-01` release.
+- Not loaded: 263 HTTP 403, 8 TLS errors, 1 >20 MB, 2 over SQLite's column limit, and non-CSV formats (XLS/XLSX/JSON/XML/ZIP).

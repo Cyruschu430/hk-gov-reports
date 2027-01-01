@@ -4,3 +4,5 @@ __pycache__/
 data/raw/epd/
 data/raw/depts/
 data/raw/harvest/
+data/hk_gov_open_data.sqlite
+data/raw/harvest/

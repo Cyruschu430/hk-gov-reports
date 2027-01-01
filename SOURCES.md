@@ -34,3 +34,11 @@ One row per candidate dataset for the reports programme. "DB" means a table alre
 - These are **raw** wide tables: units are in the header text, Chinese-only cells and "notes" rows may be present, numbers are TEXT. Clean/tidy them into long tables as each is used.
 - Zero rows for C&SD, FSD, Housing Dept, LCSD: those packages' resources are not plain English CSV (XML/HTML/XLS/ZIP), so they need a different loader.
 - EDB: 2 packages failed on TLS certificate verification.
+
+## Full data.gov.hk scan (2027-01)
+
+`scripts/harvest_manifest.py` scanned **3,905** packages: **2,604** offer an English CSV resource (C&SD 940, SWD 89, EMSD 79, ImmD 78, DH 70, EDB 69, CEPU 56, WSD 51, HKO 41, TD 40, ITC 39, OFCA 38, BD 36, CSD 36, CSTB 34, IPD 34, REO 34, ICAC 30, DPO 26, AFCD 25, LCSD 24, GLD 23, HAD 22, IRD 22, ...). `data/manifest.json` holds every package id, title, formats and CSV URLs.
+
+`scripts/harvest_all.py` then loaded **2,327** of them: **2,302 tables, ~2.09 M rows**, `data/hk_gov_open_data.sqlite` (256 MB, published as a compressed release asset `hk_gov_open_data.sqlite.gz`, 66 MB — too large for git). Failures: 263 HTTP 403 (non-`hk-` packages), 8 TLS certificate errors, 1 too-big (>20 MB), 2 with > SQLite's column limit, 1 404, 1 422, 1 timeout.
+
+Remaining gaps: the ~277 failures above; resources that are XLS/XLSX/JSON/XML/ZIP rather than CSV (e.g. FSD, Housing, some TD); and the survey/report PDFs (Audit Commission, Ombudsman, LegCo briefs) which are not tabular at all.
