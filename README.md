@@ -106,3 +106,13 @@ Built by `python3 scripts/build_tidy.py` from the curated tables in `hk_gov_repo
 `scripts/build_tidy_district.py` appends district-level snapshots (period 2027-01, period_type `snapshot`) joined to `dim_district.id`: `schools` (216 rows: 18 districts × school type), `lcsd_venues` (166), `metered_parking` (53: district × vehicle type), `lph_units` (6 districts with light public housing).
 
 12,152 fact rows over 9 topics. Topics from `build_tidy.py` use area names ("Hong Kong", the three RVD regions, six police regions) with district_id NULL; the district topics carry `district_id` D01–D18. `detail` holds the extra dimension (crime type, RVD class A–E, fire classification, school/venue type, vehicle type).
+
+## District batch 2
+
+`scripts/build_tidy_district2.py` adds three more district-level topics (all joined to `dim_district.id`):
+
+- `poverty` — C&SD Hong Kong Poverty Situation Report, 2009–2020, 12 years × 18 districts: `population`, `poverty_persons` and derived `poverty_rate_pct`, each split by policy scenario in `detail`.
+- `hawker` — FEHD hawker licences by district × licence type (17 districts; one district has none).
+- `building` — BD building records by district × decade (1940s–2020s) × building type (Residential/Composite, Office/Commercial, Industrial, Others).
+
+Tidy DB now has 15,067 fact rows over 12 topics.
