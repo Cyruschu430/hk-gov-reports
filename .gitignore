@@ -3,3 +3,4 @@ __pycache__/
 *.tmp
 data/raw/epd/
 data/raw/depts/
+data/raw/harvest/

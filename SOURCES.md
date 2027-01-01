@@ -25,3 +25,12 @@ One row per candidate dataset for the reports programme. "DB" means a table alre
 - Every script writes a `meta` table with source URLs and retrieval date, and prints row counts so a build is never silently empty.
 - Sources are fetched from the official endpoints (data.gov.hk, department sites, CSDI); nothing is transcribed by hand.
 - Where the open-data file lags the printed report (crime 2025), the PDF text layer is parsed and the gap is recorded in the README/notes instead of hidden.
+
+## Raw harvest — `d_*` tables (not yet cleaned)
+
+`scripts/harvest_csv.py` pulls one English CSV per package from data.gov.hk for 18 department prefixes and loads it verbatim into `data/hk_gov_reports.sqlite` as `d_<dept>_<slug>` (all TEXT columns, header row → column names). `harvest_log` records every attempt (dept, package id, title, url, rows, status).
+
+- 56 packages loaded → 55 tables, ~8,100 rows, 15 departments: AFCD, BD, DH, EDB, EMSD, ICAC, ImmD, IPD, ITC, LCSD, REO, SWD, TD, UGC, WSD (plus the curated tables above).
+- These are **raw** wide tables: units are in the header text, Chinese-only cells and "notes" rows may be present, numbers are TEXT. Clean/tidy them into long tables as each is used.
+- Zero rows for C&SD, FSD, Housing Dept, LCSD: those packages' resources are not plain English CSV (XML/HTML/XLS/ZIP), so they need a different loader.
+- EDB: 2 packages failed on TLS certificate verification.

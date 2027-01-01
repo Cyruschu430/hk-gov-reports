@@ -77,3 +77,7 @@ Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`,
 | `sources` | department, dataset, URL, retrieval date, row count |
 
 `rvd_*` values flagged `remark='P'` are provisional. FSD classification counts are city-wide, no geography.
+
+## Raw harvest across departments
+
+`python3 scripts/harvest_csv.py` adds ~55 raw tables (`d_<dept>_<slug>`) from 15 departments' data.gov.hk CSV packages (AFCD, BD, DH, EDB, EMSD, ICAC, ImmD, IPD, ITC, LCSD, REO, SWD, TD, UGC, WSD). Columns are TEXT, the header becomes the column names, and `harvest_log` keeps every source URL with its row count and status. C&SD, FSD, Housing and LCSD are not loaded yet because their resources are XML/XLS/ZIP rather than CSV.
