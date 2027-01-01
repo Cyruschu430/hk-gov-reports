@@ -103,4 +103,6 @@ Built by `python3 scripts/build_tidy.py` from the curated tables in `hk_gov_repo
 | `measures` | topic, metric, label_en, label_tc, unit |
 | `fact` | topic, metric, period (`2014` or `2026-11`), period_type (`year`/`month`), area, district_id, detail, value, unit, source |
 
-11,711 fact rows over 5 topics: crime (400), property (10,013), fire (1,260), water (36), integrity (2). Areas are "Hong Kong", the three RVD regions, the six police regions, or a district name; `district_id` stays NULL until a district-level table is tidied. `detail` carries the extra dimension (crime type, RVD class A–E, fire classification).
+`scripts/build_tidy_district.py` appends district-level snapshots (period 2027-01, period_type `snapshot`) joined to `dim_district.id`: `schools` (216 rows: 18 districts × school type), `lcsd_venues` (166), `metered_parking` (53: district × vehicle type), `lph_units` (6 districts with light public housing).
+
+12,152 fact rows over 9 topics. Topics from `build_tidy.py` use area names ("Hong Kong", the three RVD regions, six police regions) with district_id NULL; the district topics carry `district_id` D01–D18. `detail` holds the extra dimension (crime type, RVD class A–E, fire classification, school/venue type, vehicle type).
