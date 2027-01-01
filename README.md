@@ -2,7 +2,7 @@
 
 Turning Hong Kong government PDF/CSV reports into tidy, queryable data and small web maps.
 
-First dataset: **Hong Kong Police crime statistics, 2014–2025** — `data/hk_gov_stats.sqlite`, a JSON export (`docs/data.json`) and a one-page POC dashboard (`docs/index.html`).
+First datasets: **Hong Kong Police crime statistics, 2014–2025** (`data/hk_gov_stats.sqlite` + `docs/index.html` POC) and **EPD AQHI air quality, 2013–2026** (`data/hk_epd_air.sqlite`). See [SOURCES.md](SOURCES.md) for the department-by-department inventory of what is built, verified and next.
 
 > Status: proof of concept. Not an official publication; figures are transcribed from public sources and may lag the published reports.
 
@@ -50,3 +50,14 @@ pdftotext -layout <review-2024.pdf> review2024.txt
 - Hong Kong Police Force open data (data.gov.hk): <https://data.gov.hk/en-data/dataset/hk-hkpf-stat-crm-stat-detail>
 - Hong Kong Police Review 2025: <https://www.police.gov.hk/info/review/2025/tc/Hong_Kong_Police_Review_2025.pdf>
 - Hong Kong Police Review 2024 appendix 8: <https://www.police.gov.hk/info/review/2024/resources/pdf/en/hkpf_13_en/08.pdf>
+
+## EPD air quality database
+
+`data/hk_epd_air.sqlite` (built by `scripts/build_epd.py`):
+
+| table | columns |
+| --- | --- |
+| `aqhi_station_month` | station, year, month, mean AQHI, p95, hours ≥ 7, valid hours |
+| `station` | name, lat, lon (CSDI Air Quality Monitoring Network) |
+
+Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`, 151 monthly CSVs (2013-12 → 2026-06, 18 stations, hourly). North and Southern start Jul 2020; Tseung Kwan O starts Mar 2016; Tap Mun starts Dec 2013.
