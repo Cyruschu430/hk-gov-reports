@@ -44,3 +44,10 @@ One row per candidate dataset for the reports programme. "DB" means a table alre
 v2 fixes: ZIP bodies unpacked (first/largest .csv inside), gzip bodies inflated, UTF-16 BOM files decoded, Big5 vs latin-1 chosen by CJK count, header row detected (titles/blank lines skipped), column width taken from every row, table names hashed so packages cannot overwrite each other. Result: 0 garbled tables (was 289), 49 tables with `c0..` columns (was 1,021), 0 name collisions (was 14).
 
 Still not loaded: 711 responses were HTML (694 of them C&SD `web_table.html?id=…&download_csv=1` — JS-driven pages, need a browser), 263 HTTP 403 (non-`hk-` domains), 8 TLS failures, 6 zip-without-CSV, 5 empty, 2 >20 MB, 2 over SQLite's column limit, 1 404, 1 422, 1 timeout. XLS/XLSX/JSON/XML resources are not harvested at all.
+
+## Harvest policy (agreed 2027-01)
+
+- **A 403 or 429 means stop.** No header spoofing, no retry loops, no browser workarounds against a block; record the URL as blocked and move on.
+- Only documented, public endpoints (data.gov.hk resource URLs, official JSON/CSV paths). One request per host at a time when a site is small; the bulk harvest keeps 6 concurrent streams on data.gov.hk's own CDN endpoints.
+- Big JS-driven tables (C&SD `web_table`) are only worth a single official JSON path, not 694 page visits; if that path is not public, leave them out.
+- Failed rows stay in `harvest_all_log` with their status so the gap is visible, never silently skipped.
