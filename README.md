@@ -93,6 +93,14 @@ Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`,
 
 `python3 scripts/harvest_other.py` adds 624 tables from JSON / XML / XLSX / XLS resources (packages that have no CSV): 2,258 tables and ~2.38 M rows in `data/hk_gov_open_data.sqlite` (412 MB; gzip asset `hk_gov_open_data_v3.sqlite.gz` on release `harv-2027-01-v3`, 81 MB). `harvest_other_log` records every attempt. Needs `openpyxl` and `xlrd` for spreadsheets.
 
-## Tidy layer (started)
+## Tidy layer — `data/hk_gov_tidy.sqlite`
 
-`data/hk_gov_tidy.sqlite` — the curated, join-ready layer. Currently only `dim_district` (18 districts: id D01–D18, name_en / name_tc / name_sc, region HK/KLN/NT). Tidy long tables (`year, district, metric, value, unit, source`) go here once built, one per topic, always keyed on `dim_district.id`.
+Built by `python3 scripts/build_tidy.py` from the curated tables in `hk_gov_reports.sqlite`.
+
+| table | columns |
+| --- | --- |
+| `dim_district` | id D01–D18, name_en, name_tc, name_sc, region (HK/KLN/NT) |
+| `measures` | topic, metric, label_en, label_tc, unit |
+| `fact` | topic, metric, period (`2014` or `2026-11`), period_type (`year`/`month`), area, district_id, detail, value, unit, source |
+
+11,711 fact rows over 5 topics: crime (400), property (10,013), fire (1,260), water (36), integrity (2). Areas are "Hong Kong", the three RVD regions, the six police regions, or a district name; `district_id` stays NULL until a district-level table is tidied. `detail` carries the extra dimension (crime type, RVD class A–E, fire classification).
