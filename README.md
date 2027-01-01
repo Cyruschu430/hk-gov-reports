@@ -119,6 +119,6 @@ Tidy DB now has 15,067 fact rows over 12 topics.
 
 ## District batch 3 — counts of list datasets
 
-`scripts/build_tidy_district3.py` counts 7 more list-type datasets by district (period 2027-01, snapshot): public markets (822), registered vehicle repair workshops (1,499), kindergartens in the Education Scheme (761), LCSD outdoor fitness equipment (714), rural representatives (711), public payphones (685), PRH blocks (636). District names needed canonicalising: "... DISTRICT" suffix stripped, "Yau Tsim"/"Mong Kok" → Yau Tsim Mong, "Wanchai" → Wan Chai. Dropped from this batch: DH pharmacies (sub-district localities), BD demolished buildings (HK/KN/NT region codes), OFCA payphones in "Hong Kong Port Area" (4 rows unmatched).
+`scripts/build_tidy_district3.py` counts 7 more list-type datasets by district (period 2027-01, snapshot): public markets (822), registered vehicle repair workshops (1,499), kindergartens in the Education Scheme (761), LCSD outdoor fitness equipment (714), rural representatives (711), public payphones (685). Dropped: HA "public rental housing stock" (the file only covers Sai Wan Estate in Central & Western), DH pharmacies, BD demolished buildings, 4 OFCA payphones outside any district. District names needed canonicalising: "... DISTRICT" suffix stripped, "Yau Tsim"/"Mong Kok" → Yau Tsim Mong, "Wanchai" → Wan Chai. Dropped from this batch: DH pharmacies (sub-district localities), BD demolished buildings (HK/KN/NT region codes), OFCA payphones in "Hong Kong Port Area" (4 rows unmatched).
 
 Tidy DB: 15,167 fact rows, 19 topics.

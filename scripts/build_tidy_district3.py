@@ -16,7 +16,6 @@ SOURCES = [
     ("facilities", "outdoor_fitness_equipment", "Outdoor fitness equipment", "d_lcsd_facility_facility_ofe_0866", "district_en", None, "LCSD outdoor fitness equipment"),
     ("governance", "rural_representatives", "Rural representatives", "d_had_json1_list_of_rural_representatives_a211", "district", None, "Home Affairs Dept rural representatives"),
     ("infrastructure", "public_payphones", "Public payphones", "d_ofca_ofca_ofca_dataset_3_de3b", "district", None, "OFCA public payphone register"),
-    ("housing", "prh_blocks", "Public rental housing blocks", "d_housing_emms_emms_housing_stock_227f", "district_english_name", None, "HA public rental housing stock"),
 ]
 
 ALIAS = {"central western": "central and western", "wanchai": "wan chai", "yau tsim": "yau tsim mong", "mong kok": "yau tsim mong"}
@@ -37,7 +36,7 @@ def main():
     t = sqlite3.connect(TIDY)
     r = sqlite3.connect(RAW)
     norms = {norm(en): (i, en) for i, en in t.execute("SELECT id, name_en FROM dim_district")}
-    t.execute("DELETE FROM fact WHERE metric IN ('licensed_pharmacies','demolished_buildings')")
+    t.execute("DELETE FROM fact WHERE metric IN ('licensed_pharmacies','demolished_buildings','prh_blocks')")
     facts = []
     for topic, metric, label, table, dcol, detcol, src in SOURCES:
         agg = Counter()
