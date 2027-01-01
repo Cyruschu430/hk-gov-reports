@@ -51,3 +51,11 @@ Still not loaded: 711 responses were HTML (694 of them C&SD `web_table.html?id=�
 - Only documented, public endpoints (data.gov.hk resource URLs, official JSON/CSV paths). One request per host at a time when a site is small; the bulk harvest keeps 6 concurrent streams on data.gov.hk's own CDN endpoints.
 - Big JS-driven tables (C&SD `web_table`) are only worth a single official JSON path, not 694 page visits; if that path is not public, leave them out.
 - Failed rows stay in `harvest_all_log` with their status so the gap is visible, never silently skipped.
+
+## Second-pass harvest v3 — XLSX / XLS / JSON / XML (2027-01)
+
+`scripts/harvest_other.py` handles packages with no English CSV but with other formats: 624 more tables (JSON 424, XML 118, XLSX 72, XLS 10), ~513k rows. Total: **2,258 tables, ~2.38 M rows**, DB 412 MB (release asset `hk_gov_open_data_v3.sqlite.gz`, 81 MB, tag `harv-2027-01-v3`). Log: `harvest_other_log`.
+
+Failures in this pass: 20 HTTP 403 (left alone per policy), 12 HTTP 400, 9 TLS, 9 empty, ~30 malformed JSON/XML, 3 × 404, 2 too-big, 2 HTTP 500, 2 reset, plus single 422/503/499/timeout cases, 1/1 over SQLite column limit.
+
+Remaining unloaded: C&SD `web_table` pages (694, JS-driven, left alone), 246 HTTP 403 (Insurance Authority 244), 587 API-format packages, GML 54, FGDB 41, GeoTIFF 21.

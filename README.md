@@ -88,3 +88,7 @@ Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`,
 - `scripts/harvest_all.py` → `data/hk_gov_open_data.sqlite`: 1,609 tables, ~1.83 M rows (`d_<dept>_<slug>_<hash4>`). 253 MB, too big for git: download `hk_gov_open_data_v2.sqlite.gz` from release `harv-2027-01-v2`.
 - Unpacked ZIP/gzip, decoded UTF-16/Big5, detected header rows, full-width columns, hashed table names.
 - Not loaded: 711 HTML responses (694 = C&SD JS-driven `web_table` pages), 263 HTTP 403, 8 TLS errors, 6 zip-without-CSV, 2 >20 MB, 2 too many columns, and all XLS/XLSX/JSON/XML resources.
+
+## Second-pass harvest (v3)
+
+`python3 scripts/harvest_other.py` adds 624 tables from JSON / XML / XLSX / XLS resources (packages that have no CSV): 2,258 tables and ~2.38 M rows in `data/hk_gov_open_data.sqlite` (412 MB; gzip asset `hk_gov_open_data_v3.sqlite.gz` on release `harv-2027-01-v3`, 81 MB). `harvest_other_log` records every attempt. Needs `openpyxl` and `xlrd` for spreadsheets.
