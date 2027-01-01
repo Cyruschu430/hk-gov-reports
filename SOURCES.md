@@ -2,16 +2,18 @@
 
 One row per candidate dataset for the reports programme. "DB" means a table already built in this repo.
 
+**Consolidated DB:** `data/hk_gov_reports.sqlite` holds every department's tables in one file (prefixed `police_`, `epd_`, `rvd_`, `fsd_`, `wsd_`, `icac_`) plus a `sources` table listing each department, dataset, source URL, retrieval date and row count. Rebuild with `python3 scripts/build_depts.py` (which copies the police and EPD tables from their own build scripts' output).
+
 | # | Department | Report / dataset | Shape | Geography | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Hong Kong Police Force | Crime statistics 2014–2025 + Police Review appendix 8 | annual × crime type (CSV 2014–2024, PDF 2025); monthly 2022–2024; 6 regions 2023–2025 | 6 police regions | **DB built** — `data/hk_gov_stats.sqlite` |
 | 2 | Environmental Protection Department | Hourly AQHI records 2013-12 → 2026-06 (`hk-epd-airteam-past-record-of-air-quality-health-index-*`) + AQ monitoring stations | 18 stations × hourly, → station-month summary | 18 stations (lat/lon, CSDI) | **DB built** — `data/hk_epd_air.sqlite` |
-| 3 | Rating and Valuation Department | Hong Kong Property Review + property market statistics (`hk-rvd-tsinfo_rvd-property-market-statistics`, 196 resources XLS/CSV) | annual price/rent indices, completions, stock | district for some tables | next candidate |
+| 3 | Rating and Valuation Department | Private domestic average rents (1.1M) and prices (1.2M) by class A/B/C and HK/Kowloon/NT | monthly, 1999-01 → 2026-11 | region-level (3 parts) | **DB built** — `rvd_rent_monthly`, `rvd_price_monthly` |
 | 4 | Census and Statistics Department | 985 datasets; Hong Kong Monthly Digest of Statistics, 2021 Census | many tables | district / constituency in some | next candidate |
 | 5 | Transport Department | Annual Traffic Census (`hk-td-sm_5-annual-traffic-census-survey-data`) + Monthly Traffic and Transport Digest (91 XLS) | annual vehicle counts by road/class; monthly key stats | road links | next candidate |
-| 6 | Water Supplies Department | Annual fresh water supply, mains bursts, water quality reports (`hk-wsd-*`) | annual/multi-year CSV | district / works | candidate |
-| 7 | Fire Services Department | Fire classification and calls datasets (`hk-fsd-fsd1-fsdcfire`, `fsdcauses`, `fsdfirestation`) | annual CSV | station points, some district | candidate |
-| 8 | ICAC | Annual caseload, prosecuted by offence, survey findings (`hk-icac-ops_stats-annaul-*`) | annual CSV | Hong Kong total | candidate |
+| 6 | Water Supplies Department | Annual fresh water supply 2014–2025 (`annual_quantity_of_fresh_water_supply_en.csv`) | annual CSV | none | **DB built** — `wsd_water_annual` |
+| 7 | Fire Services Department | Fires by classification, monthly 2019-01 → 2025-12 (`Classification_of_Fires_eng.csv`) | monthly CSV, 16 classifications | none (city-wide) | **DB built** — `fsd_fire_monthly` |
+| 8 | ICAC | Annual caseload (`04_caseload_en.csv`, 2025 only) | annual CSV | none | **DB built** — `icac_caseload` (1 row only: older years not published) |
 | 9 | Audit Commission | Director of Audit's reports (2 per year, chapter per topic) | PDF only | mostly no geography | narrative, later |
 | 10 | LegCo Research Office | Research briefs (ISSH) | PDF only | no geography | narrative, later |
 | 11 | Ombudsman | Annual report | PDF only | no geography | skip for now |

@@ -2,7 +2,7 @@
 
 Turning Hong Kong government PDF/CSV reports into tidy, queryable data and small web maps.
 
-First datasets: **Hong Kong Police crime statistics, 2014–2025** (`data/hk_gov_stats.sqlite` + `docs/index.html` POC) and **EPD AQHI air quality, 2013–2026** (`data/hk_epd_air.sqlite`). See [SOURCES.md](SOURCES.md) for the department-by-department inventory of what is built, verified and next.
+First datasets: **Hong Kong Police crime statistics, 2014–2025** (`data/hk_gov_stats.sqlite` + `docs/index.html` POC), **EPD AQHI air quality, 2013–2026** (`data/hk_epd_air.sqlite`), and one consolidated file for every department built so far: **`data/hk_gov_reports.sqlite`** (police, EPD, RVD, FSD, WSD, ICAC + a `sources` table). See [SOURCES.md](SOURCES.md) for the department-by-department inventory of what is built, verified and next.
 
 > Status: proof of concept. Not an official publication; figures are transcribed from public sources and may lag the published reports.
 
@@ -61,3 +61,19 @@ pdftotext -layout <review-2024.pdf> review2024.txt
 | `station` | name, lat, lon (CSDI Air Quality Monitoring Network) |
 
 Source: data.gov.hk `hk-epd-airteam-past-record-of-air-quality-health-index-en`, 151 monthly CSVs (2013-12 → 2026-06, 18 stations, hourly). North and Southern start Jul 2020; Tseung Kwan O starts Mar 2016; Tap Mun starts Dec 2013.
+
+## Consolidated database
+
+`data/hk_gov_reports.sqlite` (`python3 scripts/build_depts.py`):
+
+| table | contents |
+| --- | --- |
+| `police_*` | crime tables copied from `hk_gov_stats.sqlite` |
+| `epd_aqhi_station_month`, `epd_station` | AQHI station-month summary, station coordinates |
+| `rvd_rent_monthly`, `rvd_price_monthly` | private domestic average rents and prices, Class A/B/C × HK/Kowloon/NT, monthly 1999-01 → 2026-11 |
+| `fsd_fire_monthly` | fires by classification, monthly 2019-01 → 2025-12 |
+| `wsd_water_annual` | fresh water supply (Dongjiang, local yield, total) 2014–2025 |
+| `icac_caseload` | ICAC annual caseload (2025 only) |
+| `sources` | department, dataset, URL, retrieval date, row count |
+
+`rvd_*` values flagged `remark='P'` are provisional. FSD classification counts are city-wide, no geography.
