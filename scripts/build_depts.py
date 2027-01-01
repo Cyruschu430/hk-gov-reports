@@ -63,7 +63,7 @@ def _rvd_rows(data, cols, hdr):
 def build_fsd(con, url):
     rows = read_csv(url, "utf-8")
     hdr = rows[0]
-    cls = [re.sub(r"[^\x20-\x7E]+", " - ", h).strip() for h in hdr[1:]]
+    cls = ["Electricity and others" if "Electric" in h else re.sub(r"[^\x20-\x7E]+", " ", h).strip() for h in hdr[1:]]
     n = 0
     for r in rows[1:]:
         if not r or "-" not in r[0]:
