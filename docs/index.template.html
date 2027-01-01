@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港罪案數據 2014–2025 · POC</title>
+<style>
+  :root { --ink:#10151c; --mute:#5b6775; --line:#e2e8f0; --bg:#f5f7fa; --card:#fff; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 15px/1.5 -apple-system, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--mute); margin: 0 0 22px; font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi b { display:block; font-size: 24px; letter-spacing: -0.5px; }
+  .kpi small { color: var(--mute); font-size: 12px; }
+  .down { color:#15803d; } .up { color:#b91c1c; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; }
+  .card h2 { font-size: 15px; margin: 0 0 2px; }
+  .card p.note { color: var(--mute); font-size: 12px; margin: 0 0 10px; }
+  .wide { grid-column: 1 / -1; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--mute); margin-bottom:4px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }
+  footer { margin-top: 26px; font-size: 12px; color: var(--mute); }
+  footer li { margin-bottom: 3px; }
+  @media (max-width: 760px) { .kpis { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>香港罪案數據 2014–2025</h1>
+  <p class="sub">Proof of concept · 資料：香港警務處公開資料（data.gov.hk）及香港警察年報附錄</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <section class="card wide">
+      <h2>整體、暴力及詐騙罪案 2014–2025</h2>
+      <p class="note">2014–2024：警方公開年度數據；2025：警察年報 2025 摘要數字</p>
+      <div class="legend" id="lg1"></div>
+      <svg id="c1" viewBox="0 0 980 300" role="img" aria-label="年度罪案趨勢"></svg>
+    </section>
+
+    <section class="card">
+      <h2>變化最大罪案種類（2024 → 2025）</h2>
+      <p class="note">按宗數變化排列；2025 年數字由年報附錄 8 文字表抽取（47/64 類）</p>
+      <svg id="c2" viewBox="0 0 480 340" role="img" aria-label="罪案種類變化"></svg>
+    </section>
+
+    <section class="card">
+      <h2>各警察總區罪案數字 2023–2025</h2>
+      <p class="note">六個總區（港島、東九龍、西九龍、新界北、新界南、水警）</p>
+      <div class="legend" id="lg3"></div>
+      <svg id="c3" viewBox="0 0 480 340" role="img" aria-label="總區罪案數字"></svg>
+    </section>
+
+    <section class="card wide">
+      <h2>每月罪案數字 2022–2024</h2>
+      <p class="note">警隊公開月度數字（整體及暴力罪案）</p>
+      <svg id="c4" viewBox="0 0 980 220" role="img" aria-label="月度罪案數字"></svg>
+    </section>
+  </div>
+
+  <footer>
+    <ul>
+      <li>2024 年及之前年度數字：<code>crime_details.csv</code>、<code>crime_details_overall.csv</code>（data.gov.hk / 香港警務處，2026-12 下載）。</li>
+      <li>2025 年及 2023–2025 總區數字：香港警察年報 2025 附錄 8 及年報 2024 附錄 8（PDF 文字層）。</li>
+      <li>2025 年「謀殺及誤殺」194 宗包括大埔宏福苑火災 168 名死者（年報註明）。</li>
+      <li>2025 年分類數字只覆蓋年報附錄 8 可解析的 47 類（約佔整體 96%），並非完整 64 類。</li>
+      <li>數字為警方接報罪案數字，並非罪案率；人口基數未在此 POC 調整。</li>
+    </ul>
+  </footer>
+</main>
+<script>
+const D = /*__DATA__*/null;
+const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : '—';
+const el = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+/* ---- KPI cards ---- */
+(function () {
+  const a24 = D.annual.find(r => r.year === 2024), a25 = D.annual.find(r => r.year === 2025);
+  const pct = (x, y) => ((y - x) / x * 100);
+  const items = [
+    ['2025 整體罪案', a25.overall, pct(a24.overall, a25.overall)],
+    ['2025 暴力罪案', a25.violent, pct(a24.violent, a25.violent)],
+    ['2025 詐騙罪案', a25.deception, pct(a24.deception, a25.deception)],
+    ['2025 破案率', D.meta.detection_rate + '%', null],
+  ];
+  el('kpis').innerHTML = items.map(([k, v, p]) => `<div class="kpi"><small>${k}</small><b>${typeof v === 'number' ? fmt(v) : v}</b>${p === null ? '<small>2024：30.4%</small>' : `<small class="${p < 0 ? 'down' : 'up'}">${p < 0 ? '▼' : '▲'} ${Math.abs(p).toFixed(1)}% 較 2024</small>`}</div>`).join('');
+})();
+
+/* ---- line chart helper ---- */
+function lineChart(svg, years, series, o = {}) {
+  const W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height;
+  const L = 58, R = 70, T = 14, B = 28, w = W - L - R, h = H - T - B;
+  const all = series.flatMap(s => s.values.filter(v => v !== null && v !== undefined));
+  const max = o.max || Math.max(...all) * 1.08, min = 0;
+  const x = i => L + i * w / (years.length - 1), y = v => T + h - (v - min) / (max - min) * h;
+  for (let g = 0; g <= 4; g++) {
+    const v = max * g / 4, yy = y(v);
+    svg.appendChild(svgEl('line', { x1: L, x2: L + w, y1: yy, y2: yy, stroke: '#e7edf4', 'stroke-width': 1 }));
+    const t = svgEl('text', { x: L - 8, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6775' }); t.textContent = fmt(Math.round(v)); svg.appendChild(t);
+  }
+  years.forEach((yr, i) => {
+    if (years.length > 14 && i % 3) return;
+    const t = svgEl('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6775' }); t.textContent = yr; svg.appendChild(t);
+  });
+  series.forEach(s => {
+    const pts = s.values.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
+    svg.appendChild(svgEl('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+    if (!s.noDots) pts.forEach((p, i) => { if (s.values.length <= 14) svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 3.2, fill: s.color })); });
+    const last = pts[pts.length - 1];
+    if (last) { const t = svgEl('text', { x: last[0] + 6, y: last[1] + 4, 'font-size': 11, fill: s.color, 'font-weight': 600 }); t.textContent = fmt(s.values.filter(v => v != null).pop()); svg.appendChild(t); }
+  });
+}
+
+/* ---- C1: annual lines ---- */
+(function () {
+  const years = D.annual.map(r => r.year);
+  const series = [
+    { name: '整體罪案', color: '#1d4ed8', values: D.annual.map(r => r.overall ?? null) },
+    { name: '詐騙', color: '#b45309', values: D.annual.map(r => r.deception ?? null) },
+    { name: '暴力罪案', color: '#0f766e', values: D.annual.map(r => r.violent ?? null) },
+  ];
+  el('lg1').innerHTML = series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
+  lineChart(el('c1'), years, series);
+})();
+
+/* ---- C2: top movers 2024 -> 2025 (diverging bars) ---- */
+(function () {
+  const svg = el('c2');
+  const rows = [];
+  for (const k in D.categories['2025']) {
+    const cur = D.categories['2025'][k], prev = D.categories['2024'] && D.categories['2024'][k];
+    if (!prev) continue;
+    rows.push({ id: k, name: cur.name, prev: prev.curr, cur: cur.curr, diff: cur.curr - prev.curr });
+  }
+  rows.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
+  const top = rows.slice(0, 9);
+  const W = 480, H = 340, mid = W / 2 + 30, rowH = 30, T = 16;
+  const m = Math.max(...top.map(r => Math.abs(r.diff)));
+  svg.appendChild(svgEl('line', { x1: mid, x2: mid, y1: T - 6, y2: H - 6, stroke: '#cbd5e1' }));
+  top.forEach((r, i) => {
+    const yy = T + i * rowH, len = Math.abs(r.diff) / m * (W / 2 - 60);
+    const col = r.diff > 0 ? '#b91c1c' : '#15803d';
+    svg.appendChild(svgEl('rect', { x: r.diff > 0 ? mid : mid - len, y: yy, width: len, height: 16, fill: col, opacity: 0.85, rx: 2 }));
+    const nm = svgEl('text', { x: 6, y: yy + 13, 'font-size': 11, fill: '#10151c' });
+    nm.textContent = r.name.split(/[A-Za-z]/)[0].trim().slice(0, 12) || r.name.slice(0, 12); svg.appendChild(nm);
+    const vt = svgEl('text', { x: r.diff > 0 ? mid + len + 5 : mid - len - 5, y: yy + 13, 'font-size': 11, fill: col, 'text-anchor': r.diff > 0 ? 'start' : 'end' });
+    vt.textContent = (r.diff > 0 ? '+' : '') + fmt(r.diff); svg.appendChild(vt);
+  });
+})();
+
+/* ---- C3: region totals grouped bars ---- */
+(function () {
+  const svg = el('c3'), W = 480, H = 340, L = 46, R = 8, T = 40, B = 34;
+  const codes = ['HKI', 'KE', 'KW', 'NTN', 'NTS', 'MARINE'];
+  const names = { HKI: '港島', KE: '東九龍', KW: '西九龍', NTN: '新界北', NTS: '新界南', MARINE: '水警' };
+  const yrs = ['2023', '2024', '2025'], cols = { 2023: '#93c5fd', 2024: '#60a5fa', 2025: '#1d4ed8' };
+  el('lg3').innerHTML = yrs.map(y => `<span><i style="background:${cols[y]}"></i>${y}</span>`).join('');
+  const max = Math.max(...yrs.flatMap(y => codes.map(c => D.region[y][c]))) * 1.1;
+  const bw = (W - L - R) / codes.length / 4, h = H - T - B, y = v => T + h - v / max * h;
+  [0, 0.5, 1].forEach(f => { const yy = y(max * f); svg.appendChild(svgEl('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#e7edf4' })); const t = svgEl('text', { x: L - 5, y: yy + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#5b6775' }); t.textContent = fmt(Math.round(max * f)); svg.appendChild(t); });
+  codes.forEach((c, i) => {
+    const x0 = L + i * (W - L - R) / codes.length + 6;
+    yrs.forEach((yr, j) => {
+      const v = D.region[yr][c], xx = x0 + j * bw, yy = y(v);
+      svg.appendChild(svgEl('rect', { x: xx, y: yy, width: bw - 2, height: T + h - yy, fill: cols[yr], rx: 2 }));
+    });
+    const t = svgEl('text', { x: x0 + bw * 1.5, y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#10151c' }); t.textContent = names[c]; svg.appendChild(t);
+    const d = svgEl('text', { x: x0 + bw * 1.5, y: y(D.region['2025'][c]) - 6, 'text-anchor': 'middle', 'font-size': 10, fill: '#1d4ed8' }); d.textContent = fmt(D.region['2025'][c]); svg.appendChild(d);
+  });
+})();
+
+/* ---- C4: monthly 2022-2024 ---- */
+(function () {
+  const yrs = [], overall = [], violent = [];
+  D.monthly.forEach(([y, mo, o, v], i) => { yrs.push(i); overall.push(o); violent.push(v); });
+  const svg = el('c4'), W = 980, H = 220, L = 58, R = 70, T = 14, B = 26, w = W - L - R, h = H - T - B;
+  const max = Math.max(...overall) * 1.08, x = i => L + i * w / (yrs.length - 1), y = v => T + h - v / max * h;
+  [0, 0.5, 1].forEach(f => { const yy = y(max * f); svg.appendChild(svgEl('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#e7edf4' })); const t = svgEl('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6775' }); t.textContent = fmt(Math.round(max * f)); svg.appendChild(t); });
+  D.monthly.forEach(([yr, mo, o], i) => { if (mo === 'Jan') { const t = svgEl('text', { x: x(i), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6775' }); t.textContent = yr; svg.appendChild(t); } });
+  svg.appendChild(svgEl('polyline', { points: overall.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: '#1d4ed8', 'stroke-width': 2 }));
+  svg.appendChild(svgEl('polyline', { points: violent.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: '#0f766e', 'stroke-width': 2 }));
+  const l1 = svgEl('text', { x: x(overall.length - 1) + 6, y: y(overall[overall.length - 1]) + 4, 'font-size': 11, fill: '#1d4ed8' }); l1.textContent = fmt(overall[overall.length - 1]); svg.appendChild(l1);
+  const l2 = svgEl('text', { x: x(violent.length - 1) + 6, y: y(violent[violent.length - 1]) + 4, 'font-size': 11, fill: '#0f766e' }); l2.textContent = fmt(violent[violent.length - 1]); svg.appendChild(l2);
+})();
+</script>
+</body>
+</html>

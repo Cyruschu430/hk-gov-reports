@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港罪案數據 2014–2025 · POC</title>
+<style>
+  :root { --ink:#10151c; --mute:#5b6775; --line:#e2e8f0; --bg:#f5f7fa; --card:#fff; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 15px/1.5 -apple-system, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--mute); margin: 0 0 22px; font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi b { display:block; font-size: 24px; letter-spacing: -0.5px; }
+  .kpi small { color: var(--mute); font-size: 12px; }
+  .down { color:#15803d; } .up { color:#b91c1c; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; }
+  .card h2 { font-size: 15px; margin: 0 0 2px; }
+  .card p.note { color: var(--mute); font-size: 12px; margin: 0 0 10px; }
+  .wide { grid-column: 1 / -1; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--mute); margin-bottom:4px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }
+  footer { margin-top: 26px; font-size: 12px; color: var(--mute); }
+  footer li { margin-bottom: 3px; }
+  @media (max-width: 760px) { .kpis { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>香港罪案數據 2014–2025</h1>
+  <p class="sub">Proof of concept · 資料：香港警務處公開資料（data.gov.hk）及香港警察年報附錄</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <section class="card wide">
+      <h2>整體、暴力及詐騙罪案 2014–2025</h2>
+      <p class="note">2014–2024：警方公開年度數據；2025：警察年報 2025 摘要數字</p>
+      <div class="legend" id="lg1"></div>
+      <svg id="c1" viewBox="0 0 980 300" role="img" aria-label="年度罪案趨勢"></svg>
+    </section>
+
+    <section class="card">
+      <h2>變化最大罪案種類（2024 → 2025）</h2>
+      <p class="note">按宗數變化排列；2025 年數字由年報附錄 8 文字表抽取（47/64 類）</p>
+      <svg id="c2" viewBox="0 0 480 340" role="img" aria-label="罪案種類變化"></svg>
+    </section>
+
+    <section class="card">
+      <h2>各警察總區罪案數字 2023–2025</h2>
+      <p class="note">六個總區（港島、東九龍、西九龍、新界北、新界南、水警）</p>
+      <div class="legend" id="lg3"></div>
+      <svg id="c3" viewBox="0 0 480 340" role="img" aria-label="總區罪案數字"></svg>
+    </section>
+
+    <section class="card wide">
+      <h2>每月罪案數字 2022–2024</h2>
+      <p class="note">警隊公開月度數字（整體及暴力罪案）</p>
+      <svg id="c4" viewBox="0 0 980 220" role="img" aria-label="月度罪案數字"></svg>
+    </section>
+  </div>
+
+  <footer>
+    <ul>
+      <li>2024 年及之前年度數字：<code>crime_details.csv</code>、<code>crime_details_overall.csv</code>（data.gov.hk / 香港警務處，2026-12 下載）。</li>
+      <li>2025 年及 2023–2025 總區數字：香港警察年報 2025 附錄 8 及年報 2024 附錄 8（PDF 文字層）。</li>
+      <li>2025 年「謀殺及誤殺」194 宗包括大埔宏福苑火災 168 名死者（年報註明）。</li>
+      <li>2025 年分類數字只覆蓋年報附錄 8 可解析的 47 類（約佔整體 96%），並非完整 64 類。</li>
+      <li>數字為警方接報罪案數字，並非罪案率；人口基數未在此 POC 調整。</li>
+    </ul>
+  </footer>
+</main>
+<script>
+const D = {"annual": [{"year": 2014, "overall": 67740, "crime_rate": 937, "violent": 11073, "violent_rate": 153, "homicide": 27, "robbery": 309, "burglary": 2700, "wounding": 5629, "drug": 1855, "intimidation": 1862, "rape": 56, "theft": 28596, "pickpocket": 1077, "vehicle_theft": 567, "deception": 8861, "triad": 1643, "juveniles": 1510, "young_persons": 2814, "youth": 4324}, {"year": 2015, "overall": 66439, "crime_rate": 911, "violent": 10889, "violent_rate": 149, "homicide": 22, "robbery": 223, "burglary": 2579, "wounding": 5360, "drug": 1891, "intimidation": 1736, "rape": 70, "theft": 27512, "pickpocket": 1109, "vehicle_theft": 577, "deception": 9353, "triad": 1812, "juveniles": 1309, "young_persons": 2826, "youth": 4135}, {"year": 2016, "overall": 60646, "crime_rate": 827, "violent": 10103, "violent_rate": 138, "homicide": 28, "robbery": 260, "burglary": 2428, "wounding": 5024, "drug": 1712, "intimidation": 1734, "rape": 71, "theft": 25628, "pickpocket": 876, "vehicle_theft": 433, "deception": 7260, "triad": 1872, "juveniles": 1074, "young_persons": 2292, "youth": 3366}, {"year": 2017, "overall": 56017, "crime_rate": 758, "violent": 9086, "violent_rate": 123, "homicide": 24, "robbery": 163, "burglary": 1872, "wounding": 4611, "drug": 1553, "intimidation": 1668, "rape": 65, "theft": 23806, "pickpocket": 682, "vehicle_theft": 511, "deception": 7091, "triad": 1798, "juveniles": 928, "young_persons": 1804, "youth": 2732}, {"year": 2018, "overall": 54225, "crime_rate": 728, "violent": 8884, "violent_rate": 119, "homicide": 48, "robbery": 147, "burglary": 1575, "wounding": 4593, "drug": 1399, "intimidation": 1512, "rape": 63, "theft": 21309, "pickpocket": 740, "vehicle_theft": 438, "deception": 8372, "triad": 1715, "juveniles": 928, "young_persons": 1841, "youth": 2769}, {"year": 2019, "overall": 59225, "crime_rate": 789, "violent": 9690, "violent_rate": 129, "homicide": 24, "robbery": 210, "burglary": 2394, "wounding": 4932, "drug": 740, "intimidation": 1180, "rape": 50, "theft": 20761, "pickpocket": 559, "vehicle_theft": 666, "deception": 8216, "triad": 1353, "juveniles": 1140, "young_persons": 3128, "youth": 4268}, {"year": 2020, "overall": 63232, "crime_rate": 845, "violent": 9391, "violent_rate": 126, "homicide": 22, "robbery": 264, "burglary": 2095, "wounding": 4563, "drug": 1149, "intimidation": 1401, "rape": 64, "theft": 20314, "pickpocket": 432, "vehicle_theft": 895, "deception": 15553, "triad": 1761, "juveniles": 1218, "young_persons": 2769, "youth": 3987}, {"year": 2021, "overall": 64428, "crime_rate": 869, "violent": 9587, "violent_rate": 129, "homicide": 23, "robbery": 123, "burglary": 1472, "wounding": 4124, "drug": 1570, "intimidation": 1604, "rape": 79, "theft": 19065, "pickpocket": 313, "vehicle_theft": 535, "deception": 19249, "triad": 1888, "juveniles": 1114, "young_persons": 1907, "youth": 3021}, {"year": 2022, "overall": 70048, "crime_rate": 954, "violent": 8830, "violent_rate": 120, "homicide": 30, "robbery": 77, "burglary": 886, "wounding": 3614, "drug": 1436, "intimidation": 1361, "rape": 53, "theft": 18256, "pickpocket": 185, "vehicle_theft": 769, "deception": 27923, "triad": 2554, "juveniles": 985, "young_persons": 1789, "youth": 2774}, {"year": 2023, "overall": 90276, "crime_rate": 1198, "violent": 10122, "violent_rate": 134, "homicide": 28, "robbery": 97, "burglary": 1354, "wounding": 3636, "drug": 1153, "intimidation": 1505, "rape": 67, "theft": 23135, "pickpocket": 673, "vehicle_theft": 529, "deception": 39824, "triad": 2334, "juveniles": 1035, "young_persons": 2006, "youth": 3041}, {"year": 2024, "overall": 94747, "crime_rate": 1259, "violent": 10485, "violent_rate": 139, "homicide": 19, "robbery": 90, "burglary": 1220, "wounding": 3614, "drug": 1114, "intimidation": 1420, "rape": 77, "theft": 22433, "pickpocket": 476, "vehicle_theft": 389, "deception": 44480, "triad": 2325, "juveniles": 946, "young_persons": 1894, "youth": 2840}, {"year": 2025, "overall": 89137, "violent": 8823, "deception": 43212, "crime_rate": 1184}], "monthly": [[2022, "Jan", 5815, 775], [2022, "Feb", 3297, 464], [2022, "Mar", 4775, 604], [2022, "Apr", 5513, 655], [2022, "May", 6050, 779], [2022, "Jun", 6026, 812], [2022, "Jul", 5925, 816], [2022, "Aug", 6062, 799], [2022, "Sep", 6515, 767], [2022, "Oct", 6925, 825], [2022, "Nov", 6722, 797], [2022, "Dec", 6558, 755], [2023, "Jan", 6345, 678], [2023, "Feb", 6587, 715], [2023, "Mar", 7678, 861], [2023, "Apr", 7327, 764], [2023, "May", 7952, 859], [2023, "Jun", 7127, 888], [2023, "Jul", 7308, 851], [2023, "Aug", 8222, 885], [2023, "Sep", 8365, 941], [2023, "Oct", 8876, 940], [2023, "Nov", 7880, 898], [2023, "Dec", 7122, 873], [2024, "Jan", 7681, 863], [2024, "Feb", 5689, 673], [2024, "Mar", 8051, 877], [2024, "Apr", 7391, 906], [2024, "May", 8154, 918], [2024, "Jun", 8393, 919], [2024, "Jul", 8879, 922], [2024, "Aug", 8398, 870], [2024, "Sep", 7446, 901], [2024, "Oct", 8641, 994], [2024, "Nov", 8118, 864], [2024, "Dec", 8107, 786]], "region": {"2024": {"HKI": 13899, "KE": 18649, "KW": 21378, "NTN": 21067, "NTS": 19559, "MARINE": 195}, "2025": {"HKI": 13881, "KE": 18271, "KW": 20569, "NTN": 18767, "NTS": 17472, "MARINE": 177}, "2023": {"HKI": 13035, "KE": 17596, "KW": 22236, "NTN": 18932, "NTS": 18296, "MARINE": 181}}, "categories": {"2024": {"1": {"name": "強姦Rape", "prev": 67, "curr": 77}, "2": {"name": "非禮Indecent Assault", "prev": 1162, "curr": 1185}, "3": {"name": "謀殺及誤殺Murder & Manslaughter", "prev": 28, "curr": 19}, "4": {"name": "意圖謀殺Attempted Murder", "prev": 5, "curr": 6}, "5": {"name": "傷人Wounding", "prev": 558, "curr": 509}, "6": {"name": "嚴重毆打Serious Assault", "prev": 3078, "curr": 3105}, "7": {"name": "襲警Assault on Police", "prev": 119, "curr": 113}, "8": {"name": "綁架及拐帶兒童Kidnapping & Child Stealing", "prev": 1, "curr": 1}, "9": {"name": "虐待兒童Cruelty to Child", "prev": 591, "curr": 692}, "10": {"name": "刑事恐嚇Criminal Intimidation", "prev": 1505, "curr": 1420}, "13": {"name": "其他行劫Other Robberies", "prev": 96, "curr": 89}, "14": {"name": "嚴重爆竊Aggravated Burglary", "prev": 3, "curr": 3}, "15": {"name": "勒索Blackmail", "prev": 2659, "curr": 3031}, "16": {"name": "縱火Arson", "prev": 250, "curr": 234}, "17": {"name": "爆竊（有毀壞者）Burglary with Breaking", "prev": 881, "curr": 870}, "18": {"name": "爆竊（無毀壞者）Burglary without Breaking", "prev": 470, "curr": 347}, "19": {"name": "盜竊（搶掠）Theft (Snatching)", "prev": 81, "curr": 64}, "20": {"name": "盜竊（扒竊）Theft (Pickpocketing)", "prev": 673, "curr": 476}, "21": {"name": "盜竊（店鋪盜竊）Theft (Shop Theft)", "prev": 8221, "curr": 8764}, "22": {"name": "車輛內盜竊Theft from Vehicle", "prev": 847, "curr": 540}, "29": {"name": "21", "prev": 540, "curr": 397}, "24": {"name": "偷電Abstracting of Electricity", "prev": 23, "curr": 17}, "25": {"name": "地盤盜竊Theft from Construction Site", "prev": 280, "curr": 364}, "26": {"name": "其他雜項盜竊Other Miscellaneous Thefts", "prev": 12470, "curr": 11811}, "27": {"name": "接贓Handling Stolen Goods", "prev": 64, "curr": 57}, "28": {"name": "詐騙Deception", "prev": 39824, "curr": 44480}, "30": {"name": "偽造文件及假錢 Forgery and Coinage", "prev": 901, "curr": 1166}, "31": {"name": "非法性行為Unlawful Sexual Intercourse", "prev": 166, "curr": 165}, "32": {"name": "經營色情場所Keeping Vice Establishments", "prev": 105, "curr": 101}, "34": {"name": "粗獷性行為罪行Unnatural Offences", "prev": 16, "curr": 27}, "36": {"name": "製煉毒品Manufacturing of Dangerous Drugs", "prev": 26, "curr": 39}, "37": {"name": "販運毒品Trafficking in Dangerous Drugs", "prev": 715, "curr": 718}, "38": {"name": "藏有毒品Possession of Dangerous Drugs", "prev": 408, "curr": 354}, "41": {"name": "發假誓Perjury", "prev": 9, "curr": 7}, "42": {"name": "拒捕Resisting Arrest", "prev": 184, "curr": 148}, "43": {"name": "逃走及非法劫回Escape and Rescue", "prev": 9, "curr": 4}, "23": {"name": "16", "prev": 181, "curr": 159}, "67": {"name": "99", "prev": 256, "curr": 314}, "48": {"name": "刑事毀壞Criminal Damage", "prev": 5298, "curr": 4694}, "51": {"name": "妨礙公安罪行Offences Against Public Order", "prev": 35, "curr": 43}, "52": {"name": "非法會社罪行Unlawful Society Offences", "prev": 162, "curr": 162}, "53": {"name": "借貸Money Lending", "prev": 20, "curr": 40}, "54": {"name": "嚴重賭博罪行Serious Gambling Offences", "prev": 488, "curr": 471}, "55": {"name": "串謀Conspiracy", "prev": 224, "curr": 287}, "56": {"name": "高空墮物Object Dropped from Buildings", "prev": 468, "curr": 492}, "57": {"name": "其他罪案Other Crime", "prev": 3067, "curr": 3531}, "60": {"name": "身懷盜竊工具Going Equipped for Stealing", "prev": 61, "curr": 43}, "62": {"name": "干擾車輛Tampering with Vehicle", "prev": 11, "curr": 11}, "63": {"name": "非法典當罪行Unlawful Pawning Offences", "prev": 1, "curr": 2}, "64": {"name": "遊蕩Loitering", "prev": 154, "curr": 160}, "82": {"name": "81", "prev": 795, "curr": 783}}, "2025": {"1": {"name": "強姦 Rape", "prev": 77, "curr": 68}, "2": {"name": "非禮 Indecent Assault", "prev": 1185, "curr": 1137}, "3": {"name": "謀殺及誤殺 Murder & Manslaughter", "prev": 19, "curr": 194}, "4": {"name": "意圖謀殺 Attempted Murder", "prev": 1, "curr": 6}, "5": {"name": "傷人 Wounding", "prev": 509, "curr": 486}, "6": {"name": "嚴重毆打 Serious Assault", "prev": 3105, "curr": 2877}, "7": {"name": "襲警 Assault on Police", "prev": 113, "curr": 74}, "8": {"name": "綁架及拐帶兒童 Kidnapping & Child Stealing", "prev": 1, "curr": 1}, "9": {"name": "虐待兒童 Cruelty to Child", "prev": 692, "curr": 599}, "10": {"name": "刑事恐嚇 Criminal Intimidation", "prev": 1420, "curr": 1408}, "13": {"name": "其他行劫 Other Robberies", "prev": 89, "curr": 65}, "14": {"name": "嚴重爆竊 Aggravated Burglary", "prev": 3, "curr": 5}, "15": {"name": "勒索 Blackmail", "prev": 3031, "curr": 1674}, "16": {"name": "縱火 Arson", "prev": 234, "curr": 234}, "17": {"name": "爆竊（涉及毀壞）Burglary with Breaking", "prev": 870, "curr": 526}, "19": {"name": "盜竊（搶掠）Theft (Snatching)", "prev": 64, "curr": 49}, "20": {"name": "盜竊（扒竊）Theft (Pickpocketing)", "prev": 476, "curr": 208}, "21": {"name": "盜竊（店舖盜竊）Theft (Shop Theft)", "prev": 8764, "curr": 7923}, "22": {"name": "車輛內盜竊 Theft from Vehicle", "prev": 540, "curr": 447}, "24": {"name": "偷電 Abstracting of Electricity", "prev": 17, "curr": 24}, "25": {"name": "地盤盜竊 Theft from Construction Site", "prev": 364, "curr": 278}, "26": {"name": "其他雜項盜竊 Other Miscellaneous Thefts", "prev": 11811, "curr": 10663}, "27": {"name": "接贓 Handling Stolen Goods", "prev": 57, "curr": 70}, "28": {"name": "詐騙Deception", "prev": 44480, "curr": 43212}, "29": {"name": "商業騙案Business Fraud", "prev": 11, "curr": 5}, "30": {"name": "偽造文件及假錢 Forgery and Coinage", "prev": 1166, "curr": 989}, "31": {"name": "非法性行為Unlawful Sexual Intercourse", "prev": 165, "curr": 183}, "32": {"name": "經營色情場所Keeping Vice Establishments", "prev": 101, "curr": 69}, "34": {"name": "粗獷性行為罪行Unnatural Offences", "prev": 27, "curr": 14}, "36": {"name": "製煉毒品Manufacturing of Dangerous Drugs", "prev": 39, "curr": 41}, "37": {"name": "販運毒品田Trafficking in Dangerous Drugs", "prev": 718, "curr": 840}, "38": {"name": "藏有毒品Possession of Dangerous Drugs", "prev": 354, "curr": 398}, "41": {"name": "發假誓Perjury", "prev": 7, "curr": 10}, "42": {"name": "拒捕Resisting Arrest", "prev": 148, "curr": 129}, "43": {"name": "逃走及非法劫回Escape and Rescue", "prev": 4, "curr": 7}, "48": {"name": "刑事毀壞Criminal Damage", "prev": 4694, "curr": 3697}, "51": {"name": "妨礙公安罪行Offences Against Public Order", "prev": 43, "curr": 38}, "52": {"name": "非法會社罪行Unlawful Society Offences", "prev": 162, "curr": 144}, "53": {"name": "借貸Money Lending", "prev": 40, "curr": 18}, "54": {"name": "嚴重賭博罪行Serious Gambling Offences", "prev": 471, "curr": 374}, "55": {"name": "串謀Conspiracy", "prev": 287, "curr": 53}, "56": {"name": "高空墮物Object Dropped from Buildings", "prev": 492, "curr": 436}, "57": {"name": "其他罪案Other Crime", "prev": 3531, "curr": 5338}, "60": {"name": "身懷盜竊工具Going Equipped for Stealing", "prev": 43, "curr": 42}, "62": {"name": "干擾車輛Tampering with Vehicle", "prev": 11, "curr": 8}, "63": {"name": "非法典當罪行Unlawful Pawning Offences", "prev": 2, "curr": 1}, "64": {"name": "遊蕩Loitering", "prev": 160, "curr": 150}}}, "meta": {"overall": 89137, "violent": 8823, "deception": 43212, "detection_rate": 30.3, "crime_rate": 1184}};
+const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : '—';
+const el = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+/* ---- KPI cards ---- */
+(function () {
+  const a24 = D.annual.find(r => r.year === 2024), a25 = D.annual.find(r => r.year === 2025);
+  const pct = (x, y) => ((y - x) / x * 100);
+  const items = [
+    ['2025 整體罪案', a25.overall, pct(a24.overall, a25.overall)],
+    ['2025 暴力罪案', a25.violent, pct(a24.violent, a25.violent)],
+    ['2025 詐騙罪案', a25.deception, pct(a24.deception, a25.deception)],
+    ['2025 破案率', D.meta.detection_rate + '%', null],
+  ];
+  el('kpis').innerHTML = items.map(([k, v, p]) => `<div class="kpi"><small>${k}</small><b>${typeof v === 'number' ? fmt(v) : v}</b>${p === null ? '<small>2024：30.4%</small>' : `<small class="${p < 0 ? 'down' : 'up'}">${p < 0 ? '▼' : '▲'} ${Math.abs(p).toFixed(1)}% 較 2024</small>`}</div>`).join('');
+})();
+
+/* ---- line chart helper ---- */
+function lineChart(svg, years, series, o = {}) {
+  const W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height;
+  const L = 58, R = 70, T = 14, B = 28, w = W - L - R, h = H - T - B;
+  const all = series.flatMap(s => s.values.filter(v => v !== null && v !== undefined));
+  const max = o.max || Math.max(...all) * 1.08, min = 0;
+  const x = i => L + i * w / (years.length - 1), y = v => T + h - (v - min) / (max - min) * h;
+  for (let g = 0; g <= 4; g++) {
+    const v = max * g / 4, yy = y(v);
+    svg.appendChild(svgEl('line', { x1: L, x2: L + w, y1: yy, y2: yy, stroke: '#e7edf4', 'stroke-width': 1 }));
+    const t = svgEl('text', { x: L - 8, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6775' }); t.textContent = fmt(Math.round(v)); svg.appendChild(t);
+  }
+  years.forEach((yr, i) => {
+    if (years.length > 14 && i % 3) return;
+    const t = svgEl('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6775' }); t.textContent = yr; svg.appendChild(t);
+  });
+  series.forEach(s => {
+    const pts = s.values.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
+    svg.appendChild(svgEl('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+    if (!s.noDots) pts.forEach((p, i) => { if (s.values.length <= 14) svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 3.2, fill: s.color })); });
+    const last = pts[pts.length - 1];
+    if (last) { const t = svgEl('text', { x: last[0] + 6, y: last[1] + 4, 'font-size': 11, fill: s.color, 'font-weight': 600 }); t.textContent = fmt(s.values.filter(v => v != null).pop()); svg.appendChild(t); }
+  });
+}
+
+/* ---- C1: annual lines ---- */
+(function () {
+  const years = D.annual.map(r => r.year);
+  const series = [
+    { name: '整體罪案', color: '#1d4ed8', values: D.annual.map(r => r.overall ?? null) },
+    { name: '詐騙', color: '#b45309', values: D.annual.map(r => r.deception ?? null) },
+    { name: '暴力罪案', color: '#0f766e', values: D.annual.map(r => r.violent ?? null) },
+  ];
+  el('lg1').innerHTML = series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
+  lineChart(el('c1'), years, series);
+})();
+
+/* ---- C2: top movers 2024 -> 2025 (diverging bars) ---- */
+(function () {
+  const svg = el('c2');
+  const rows = [];
+  for (const k in D.categories['2025']) {
+    const cur = D.categories['2025'][k], prev = D.categories['2024'] && D.categories['2024'][k];
+    if (!prev) continue;
+    rows.push({ id: k, name: cur.name, prev: prev.curr, cur: cur.curr, diff: cur.curr - prev.curr });
+  }
+  rows.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
+  const top = rows.slice(0, 9);
+  const W = 480, H = 340, mid = W / 2 + 30, rowH = 30, T = 16;
+  const m = Math.max(...top.map(r => Math.abs(r.diff)));
+  svg.appendChild(svgEl('line', { x1: mid, x2: mid, y1: T - 6, y2: H - 6, stroke: '#cbd5e1' }));
+  top.forEach((r, i) => {
+    const yy = T + i * rowH, len = Math.abs(r.diff) / m * (W / 2 - 60);
+    const col = r.diff > 0 ? '#b91c1c' : '#15803d';
+    svg.appendChild(svgEl('rect', { x: r.diff > 0 ? mid : mid - len, y: yy, width: len, height: 16, fill: col, opacity: 0.85, rx: 2 }));
+    const nm = svgEl('text', { x: 6, y: yy + 13, 'font-size': 11, fill: '#10151c' });
+    nm.textContent = r.name.split(/[A-Za-z]/)[0].trim().slice(0, 12) || r.name.slice(0, 12); svg.appendChild(nm);
+    const vt = svgEl('text', { x: r.diff > 0 ? mid + len + 5 : mid - len - 5, y: yy + 13, 'font-size': 11, fill: col, 'text-anchor': r.diff > 0 ? 'start' : 'end' });
+    vt.textContent = (r.diff > 0 ? '+' : '') + fmt(r.diff); svg.appendChild(vt);
+  });
+})();
+
+/* ---- C3: region totals grouped bars ---- */
+(function () {
+  const svg = el('c3'), W = 480, H = 340, L = 46, R = 8, T = 40, B = 34;
+  const codes = ['HKI', 'KE', 'KW', 'NTN', 'NTS', 'MARINE'];
+  const names = { HKI: '港島', KE: '東九龍', KW: '西九龍', NTN: '新界北', NTS: '新界南', MARINE: '水警' };
+  const yrs = ['2023', '2024', '2025'], cols = { 2023: '#93c5fd', 2024: '#60a5fa', 2025: '#1d4ed8' };
+  el('lg3').innerHTML = yrs.map(y => `<span><i style="background:${cols[y]}"></i>${y}</span>`).join('');
+  const max = Math.max(...yrs.flatMap(y => codes.map(c => D.region[y][c]))) * 1.1;
+  const bw = (W - L - R) / codes.length / 4, h = H - T - B, y = v => T + h - v / max * h;
+  [0, 0.5, 1].forEach(f => { const yy = y(max * f); svg.appendChild(svgEl('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#e7edf4' })); const t = svgEl('text', { x: L - 5, y: yy + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#5b6775' }); t.textContent = fmt(Math.round(max * f)); svg.appendChild(t); });
+  codes.forEach((c, i) => {
+    const x0 = L + i * (W - L - R) / codes.length + 6;
+    yrs.forEach((yr, j) => {
+      const v = D.region[yr][c], xx = x0 + j * bw, yy = y(v);
+      svg.appendChild(svgEl('rect', { x: xx, y: yy, width: bw - 2, height: T + h - yy, fill: cols[yr], rx: 2 }));
+    });
+    const t = svgEl('text', { x: x0 + bw * 1.5, y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#10151c' }); t.textContent = names[c]; svg.appendChild(t);
+    const d = svgEl('text', { x: x0 + bw * 1.5, y: y(D.region['2025'][c]) - 6, 'text-anchor': 'middle', 'font-size': 10, fill: '#1d4ed8' }); d.textContent = fmt(D.region['2025'][c]); svg.appendChild(d);
+  });
+})();
+
+/* ---- C4: monthly 2022-2024 ---- */
+(function () {
+  const yrs = [], overall = [], violent = [];
+  D.monthly.forEach(([y, mo, o, v], i) => { yrs.push(i); overall.push(o); violent.push(v); });
+  const svg = el('c4'), W = 980, H = 220, L = 58, R = 70, T = 14, B = 26, w = W - L - R, h = H - T - B;
+  const max = Math.max(...overall) * 1.08, x = i => L + i * w / (yrs.length - 1), y = v => T + h - v / max * h;
+  [0, 0.5, 1].forEach(f => { const yy = y(max * f); svg.appendChild(svgEl('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#e7edf4' })); const t = svgEl('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6775' }); t.textContent = fmt(Math.round(max * f)); svg.appendChild(t); });
+  D.monthly.forEach(([yr, mo, o], i) => { if (mo === 'Jan') { const t = svgEl('text', { x: x(i), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6775' }); t.textContent = yr; svg.appendChild(t); } });
+  svg.appendChild(svgEl('polyline', { points: overall.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: '#1d4ed8', 'stroke-width': 2 }));
+  svg.appendChild(svgEl('polyline', { points: violent.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: '#0f766e', 'stroke-width': 2 }));
+  const l1 = svgEl('text', { x: x(overall.length - 1) + 6, y: y(overall[overall.length - 1]) + 4, 'font-size': 11, fill: '#1d4ed8' }); l1.textContent = fmt(overall[overall.length - 1]); svg.appendChild(l1);
+  const l2 = svgEl('text', { x: x(violent.length - 1) + 6, y: y(violent[violent.length - 1]) + 4, 'font-size': 11, fill: '#0f766e' }); l2.textContent = fmt(violent[violent.length - 1]); svg.appendChild(l2);
+})();
+</script>
+</body>
+</html>

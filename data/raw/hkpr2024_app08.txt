@@ -1,0 +1,145 @@
+8. 二零二三及二零二四年各總區舉報罪案數字
+   Crimes Reported by Region, 2023 and 2024
+
+                                                       香港總區            東九龍總區           西九龍總區           新界北總區            新界南總區            水警總區                       全港總數
+                                                      HKI Region       KE Region       KW Region       NTN Region       NTS Region       Marine                 Overall Hong Kong
+                                                                                                                                         Region
+                                                                                                                                                                          2024年與2023年比較
+                                                                                                                                                                       2024 Compared with 2023
+                                                                                                                                                                             數字        百分率
+   罪案 Crime
+                                                      2023 2024 2023 2024 2023 2024 2023 2024 2023 2024 2023 2024                                      2023    2024      Numerical Percentage
+   侵犯人身的暴力罪案 Violent Crime Against Person
+    1. 強姦Rape                                           13     13         9    10        19    21         9     16        17     17       –       –       67      77           +10       +14.9
+    2. 非禮Indecent Assault                              198    197       190   222       269   309       277    269       226    183       2       5    1,162   1,185           +23        +2.0
+    3. 謀殺及誤殺Murder & Manslaughter                        1         2      4        7      9    4          7     5          6         1    1       –      28      19             -9       -32.1
+   4.    意圖謀殺Attempted Murder                            1      –         1     –         –     1         1      4         2      1        –       –     5     6                +1       +20.0
+   5.    傷人Wounding                                    124     97       108    89       130   153       124    117        72     52        –       1   558   509               -49         -8.8
+   6.    嚴重毆打Serious Assault                           452    408       440   488       918   949       762    741       492    506       14      13 3,078 3,105               +27        +0.9
+   7.    襲警Assault on Police                            38     25        15    11        41    32        17     23         8     22        –       –   119   113                 -6        -5.0
+   8.    綁架及拐帶兒童Kidnapping & Child Stealing              –      –         –     1         –     –         –      –         –      –        –       –     –     1                +1         N.A.
+   9.    虐待兒童Cruelty to Child                           48     54       123   150       153   160       140    178       126    148        1       2   591   692              +101        +17.1
+   10.   刑事恐嚇Criminal Intimidation                     188    155       273   307       396   420       414    319       231    217        3       2 1,505 1,420               -85         -5.6
+   侵犯財物的暴力罪案Violent Crime Against Property
+   11. 使用槍械行劫（包括電槍）
+                                                         –         –      –        –      –        –      –         –      –         –     –       –       –       –             0         N.A.
+       Robbery with Firearms/Arms (incl. Stun Guns)
+   12. 使用類似手槍物體行劫
+                                                         –         –      1        1      –        –      –         –      –         –     –       –       1       1             0          0.0
+       Robbery with Pistol-like Object
+   13. 其他行劫Other Robberies                               8      6        11    11        50    28        17     34        10     10        –      –       96    89               -7       -7.3
+   14. 嚴重爆竊Aggravated Burglary                           1      –         1     –         –     1         1      1         –      1        –      –        3     3                0        0.0
+   15. 勒索Blackmail                                     255    254       608   697       487   506       688    786       616    780        5      8    2,659 3,031            +372       +14.0
+   16. 縱火Arson                                          13     12        77    67        54    53        49     56        56     42        1      4      250   234             -16        -6.4
+   暴力罪案總計
+                                                      1,340 1,223 1,861 2,061 2,526 2,637 2,506 2,549 1,862 1,980                         27      35 10,122 10,485            +363         +3.6
+   Total Violent Crime ( 1 - 16 )
+
+   爆竊及盜竊Burglary & Theft
+   17. 爆竊（有毀壞者）Burglary with Breaking                     98     84 124 131 270 263 223 222 163 156                                        3      14     881   870             -11         -1.2
+   18. 爆竊（無毀壞者）Burglary without Breaking                  41     37    59    58   170 114 114        86    85    48                        1       4     470   347            -123        -26.2
+   19. 盜竊（搶掠）Theft (Snatching)                             7      9     9     4    38    31    10    10    16    10                        1       –      81    64             -17        -21.0
+   20. 盜竊（扒竊）Theft (Pickpocketing)                       112     91    68    60 303 125        80    80 110 120                            –       –     673   476            -197        -29.3
+   21. 盜竊（店鋪盜竊）Theft (Shop Theft)                     1, 411 1, 340 1,365 1,549 2,199 2,259 1,565 1,769 1,681 1,843                        –       4   8,221 8,764            +543         +6.6
+   22. 車輛內盜竊Theft from Vehicle                            57     45 128      94   276 149 235 148 151 103                                  –       1     847   540            -307        -36.2
+   23. 擅自取去交通工具
+                                                        29     21        67    55       124    78       212    174       105     67        3       2     540    397           -143        -26.5
+       Taking Conveyance without Authority
+      （失車）(Missing Motor Vehicles)                      (27) (21) (62) (55) (127)      (79) (213) (172) (100) (62)                        (–)     (–) (529) (389)            (-140)      (-26.5)
+   24. 偷電Abstracting of Electricity                        2    3     2     –    10      3      8   10      1    1                          –       –    23     17               -6        -26.1
+   25. 地盤盜竊Theft from Construction Site                   11   13    91 154      79     94     57    48    41   55                         1        –   280    364              +84       +30.0
+   26. 其他雜項盜竊Other Miscellaneous Thefts               1,925 1,746 1,937 1,987 4,329 3,761 2,158 2,190 2,095 2,110                         26      17 12,470 11,811             -659         -5.3
+   27. 接贓Handling Stolen Goods                             2    7     8     3    39     29     14    10     1    8                          –       –    64     57               -7        -10.9
+   詐騙及偽造文件Fraud & Forgery
+   28. 詐騙Deception                                    5,797 6,256 8,875 9,853 7,489 7,652 8,442 10,492 9,152 10,155                       69      72 39,824 44,480          +4,656       +11.7
+   29. 商業騙案Business Fraud                                 1     –     1     –     –     9     –      2     1      –                        –       –      3     11              +8      +226.7
+   30. 偽造文件及假錢 Forgery and Coinage                      197 286 154 211 250 329 190 189 110 151                                            –       –    901 1,166            +265        +29.4
+   色情罪行Sexual Offences
+   31. 非法性行為Unlawful Sexual Intercourse                  13     9        27    40        43    36        44     57        39     22        –       1    166     165              -1        -0.6
+   32. 經營色情場所Keeping Vice Establishments                 18    17         3    12        46    40        36     25         2      7        –       –    105     101              -4        -3.8
+   33. 促使╱操控賣淫
+                                                          9   109        30    32        57    46         3     23         –         6     –       –      99     216          +117      +118.2
+       Procuring/Controlling of Prostitution
+   34. 粗獷性行為罪行Unnatural Offences                          1        2      5        4      2    11         3         8      5         2     –       –      16      27           +11       +68.8
+   35. 其他違背社會道德的罪行
+                                                        145   118       172   148       208   265       144    193       134    143        1       –    804      867           +63         +7.8
+       Other Offences Against Public Morality
+   嚴重毒品罪行Serious Drug Offences
+   36.   製煉毒品Manufacturing of Dangerous Drugs            –      1         3    10         9    11         11    14          3     3        –       –     26       39           +13       +50.0
+   37.   販運毒品Trafficking in Dangerous Drugs             79     72        93    95       282   261        136   152        124   136        1       2    715      718            +3        +0.4
+   38.   藏有毒品Possession of Dangerous Drugs              62     67        62    60       173    97         46    44         65    83        –       3    408      354           -54       -13.2
+   39.   其他嚴重毒品罪行Other Serious Drug
+                                                          –        –      1        –      –        –      2         2      1         1     –       –       4       3            -1        -25.0
+         Offences
+8. 二零二三及二零二四年各總區舉報罪案數字（續）
+   Crimes Reported by Region, 2023 and 2024 (Cont'd)
+
+                                                           香港總區         東九龍總區           西九龍總區           新界北總區            新界南總區            水警總區                      全港總數
+                                                          HKI Region    KE Region       KW Region       NTN Region       NTS Region       Marine                Overall Hong Kong
+                                                                                                                                          Region
+                                                                                                                                                                         2024年與2023年比較
+                                                                                                                                                                       2024 Compared with 2023
+                                                                                                                                                                             數字        百分率
+    罪案Crime                                               2023 2024 2023 2024 2023 2024 2023 2024 2023 2024 2023 2024                                  2023    2024      Numerical Percentage
+
+    違背合法權力的罪行Offences Against Lawful Authority
+    40. 誤導╱提供虛假消息予警方
+                                                           13     17      22     21      124   139        41     39        22     14       2       1    224     231            +7         +3.1
+        Misleading/Giving False Information to Police
+    41. 發假誓Perjury                                          1      3       –      2        4     2         2      –         2      –       –       –      9       7            -2        -22.2
+    42. 拒捕Resisting Arrest                                 25     25      15     19       74    59        36     25        33     19       1       1    184     148           -36        -19.6
+    43. 逃走及非法劫回Escape and Rescue                            –      1       –      –        7     1         1      2         1      –       –       –      9       4            -5        -55.6
+    44. 其他違背合法權力的罪行
+                                                           10     12      14        9     24    19        12         9     13     12        –      –     73      61           -12        -16.4
+        Other Offences Against Lawful Authority
+    嚴重非法入境罪行Serious Immigration Offences
+    45. 協助及教唆非法入境者
+                                                            4      –       5        –      6        3      6         3      4         3   13       4     38      13           -25        -65.8
+        Aiding and Abetting of Illegal Immigrants
+    46. 使用屬於他人的身份證
+                                                           23     16      35     25       80    73        17     17        26     28       –       –    181     159           -22        -12.2
+        Using Identity Card Relating to Another
+    47. 其他嚴重入境罪行
+                                                           67     99      35     22       66   104        22     35        58     54       8       –    256     314           +58        +22.7
+        Other Serious Immigration Offences
+    雜項罪案Miscellaneous Crimes
+    48. 刑事毀壞Criminal Damage                               428    469   1,198 1,023 1,115       937 1,426 1,222 1,118 1,025                13     18    5,298   4,694         -604        -11.4
+    49. 其他侵犯人身的罪行
+                                                            2      7       7        5     20    20         7     10        10     9        1       –     47      51            +4         +8.5
+        Other Offences Against Person
+    50. 在公眾地方行為不檢╱打鬥
+                                                          107    114     148    132      316   284       226    232       157   153        1       2    955     917           -38         -4.0
+        Disorder/Fighting in Public Place
+    51. 妨礙公安罪行Offences Against Public Order                 4    12        4      3       18     7         4      5         5    16        –       –      35      43           +8        +22.9
+    52. 非法會社罪行Unlawful Society Offences                    12    14       32     32       49    47        37     46        32    23        –       –     162     162            0          0.0
+    53. 借貸Money Lending                                     1     8        4      1        8    24         3      6         4     1        –       –      20      40          +20       +100.0
+    54. 嚴重賭博罪行Serious Gambling Offences                    28    50       62     42      237   215       123    131        34    31        4       2     488     471          -17         -3.5
+    55. 串謀Conspiracy                                       69    69       26     48       61   100        44     40        24    28        –       2     224     287          +63        +28.1
+    56. 高空墮物Object Dropped from Buildings                  77    80      122    116       88    82        88    103        92   109        1       2     468     492          +24         +5.1
+    57. 其他罪案Other Crime                                   725 1,266      612    419      774   714       449    495       503   631        4       6   3,067   3,531         +464        +15.1
+    其他罪案總計
+                                                        11,613 12,595 15,625 16,479 19,467 18,493 16,277 18,368 16,223 17,386             154   158 79,359 83,479          +4,120        +5.2
+    Total Other Crime (17 - 57)
+
+    防範性罪案Preventive Crime
+    58. 藏有槍械及彈藥
+                                                            4      –       5        7      9    15        11     7         97     94       –       –    126     123            -3         -2.4
+        Possession of Arms and Ammunition
+    59. 藏有攻擊性武器
+                                                            31    35      59     64      151   177       102    94         71     61       –       –    414     431           +17         +4.1
+        Possession of Offensive Weapon
+    60. 身懷盜竊工具Going Equipped for Stealing                  13     11       9        6     22    11         9    10          8         3    –       2     61      43           -18        -29.5
+    61. 藏有非法工具
+                                                            2      2       2        2     17        4      7         3      –         2    –       –     28      13           -15        -53.6
+        Possession of Unlawful Instrument
+    62. 干擾車輛Tampering with Vehicle                          2      –       3      2        4     4         1      2         1      3       –       –     11      11             0         0.0
+    63. 非法典當罪行Unlawful Pawning Offences                     –      –       –      –        1     2         –      –         –      –       –       –      1       2            +1      +100.0
+    64. 遊蕩Loitering                                        30     33      32     28       39    35        19     34        34     30       –       –    154     160            +6        +3.9
+    防範性罪案總計
+                                                           82     81     110    109      243   248       149    150       211    193       –       2    795     783            -12        -1.5
+    TOTAL PREVENTIVE CRIME ( 58 - 64 )
+
+
+
+    合計Grand Total                                       13,035 13,899 17,596 18,649 22,236 21,378 18,932 21,067 18,296 19,559             181   195 90,276 94,747           +4,471       +5.0
+
